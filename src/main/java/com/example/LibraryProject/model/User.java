@@ -1,12 +1,22 @@
 package com.example.LibraryProject.model;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
 import jakarta.persistence.*;
+
 @Entity
-@Table(name = "users") // IMPORTANT: matches DB table
+@Table(name = "users")
 public class User {
+
     public enum Role {
         ADMIN,
-        MEMBER
+        MEMBER;
+
+        @JsonCreator
+        public static Role fromString(String value) {
+            return Role.valueOf(value.toUpperCase());
+        }
     }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -33,7 +43,6 @@ public class User {
         this.role = role;
     }
 
-    // ✅ Getters & Setters
     public Integer getId() {
         return id;
     }
@@ -73,6 +82,4 @@ public class User {
     public void setRole(Role role) {
         this.role = role;
     }
-
-
 }
